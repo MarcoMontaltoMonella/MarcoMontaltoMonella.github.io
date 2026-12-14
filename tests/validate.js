@@ -198,19 +198,16 @@ console.log("\n=== Handstand coaching (on homepage) ===");
     assert(html.includes(price), `lists ${price} price`);
   }
 
-  // Request form: Formspree + honeypot + required fields, no plain-text email
-  const start = html.indexOf('id="handstandForm"');
-  const end = html.indexOf("</form>", start);
-  assert(start !== -1 && end !== -1, "has handstand request form");
-  const form = html.slice(start, end);
-  assert(form.includes('action="https://formspree.io/f/'), "request form posts to Formspree");
-  assert(form.includes('name="_gotcha"'), "request form has spam honeypot");
-  assert(form.includes('name="_subject"'), "request form sets an email subject");
-  for (const field of ["name", "email", "people", "level", "area", "availability", "message"]) {
-    assert(form.includes(`name="${field}"`), `request form has ${field} field`);
-  }
-  assert(!form.includes("@mmmarco.com"), "request form has no plain-text email address");
-  assert(html.includes('js-formspree" id="handstandForm"'), "request form uses the AJAX handler");
+  // Booking: Cal.com inline embed with a plain-link fallback, CSP allows it
+  assert(html.includes('id="cal-handstands"'), "has Cal.com booking embed container");
+  assert(html.includes('data-cal-link="mmmarco"'), "embed points at cal.com/mmmarco");
+  assert(html.includes('href="https://cal.com/mmmarco"'), "has plain cal.com fallback link");
+  assert(html.includes('<script src="/js/cal-embed.js"></script>'), "loads the Cal.com embed script");
+  assert(fileExists("js/cal-embed.js"), "js/cal-embed.js exists");
+  assert(!html.includes('id="handstandForm"'), "no separate handstand request form");
+  assert(/script-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com embed script");
+  assert(/frame-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com booking iframe");
+  assert(!/<script>[^<]*Cal\(/.test(html), "no inline Cal.com script (CSP-safe)");
 
   // Other pages link to the section
   for (const p of ["contact/index.html", "blog/index.html", "404.html", "pgpkey.html",

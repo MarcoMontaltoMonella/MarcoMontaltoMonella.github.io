@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.cal.com; frame-src https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://formspree.io https://app.cal.com; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Marco Montalto Monella — software engineer and multidisciplinary builder: I can build anything tech, teach yoga sculpt, cook, write, and invest in Italian cuisine. Personal website and blog.">
@@ -265,68 +265,10 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
       </div>
 
       <div class="handstands__request fade-in">
-        <h3 class="handstands__request-title">Request a session</h3>
-        <p class="text-muted">Tell me a bit about yourself and when you&rsquo;re free, and I&rsquo;ll get back to you to set up a time.</p>
-        <form class="contact-form contact-form--light js-formspree" id="handstandForm" action="https://formspree.io/f/mknqeovl" method="POST">
-          <div class="contact-form__message contact-form__message--success" role="status">
-            Thanks for your request! I&rsquo;ll be in touch soon to find a time that works.
-          </div>
-          <div class="contact-form__message contact-form__message--error" role="alert">
-            Your request could not be sent. Please try again, or use the contact form below.
-          </div>
-          <input type="hidden" name="_subject" value="Handstand session request">
-          <!-- Honeypot: real users never see this; bots that fill it are silently rejected by Formspree -->
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-          <div class="contact-form__row">
-            <div class="form-group">
-              <input type="text" name="name" placeholder="Your Name *" aria-label="Your name" autocomplete="name" required>
-            </div>
-            <div class="form-group">
-              <input type="email" name="email" placeholder="Your Email *" aria-label="Your email" autocomplete="email" required>
-            </div>
-          </div>
-          <div class="contact-form__row">
-            <div class="form-group">
-              <select name="people" aria-label="Number of people" required>
-                <option value="" disabled selected>Number of people *</option>
-                <option value="1">1 (private)</option>
-                <option value="2">2 (duo)</option>
-                <option value="3-4">3&ndash;4 (small group)</option>
-                <option value="5-8">5&ndash;8 (group, in a park)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <select name="level" aria-label="Current handstand level" required>
-                <option value="" disabled selected>Current level *</option>
-                <option value="never-tried">Never tried a handstand</option>
-                <option value="kick-ups">Kick-ups and wall work</option>
-                <option value="some-balance">A few seconds off the wall</option>
-                <option value="freestanding">Freestanding holds</option>
-                <option value="advanced">Working on press or one-arm</option>
-              </select>
-            </div>
-          </div>
-          <div class="contact-form__row">
-            <div class="form-group">
-              <select name="area" aria-label="Preferred area" required>
-                <option value="" disabled selected>Preferred area *</option>
-                <option value="santa-clara">Santa Clara / South Bay</option>
-                <option value="peninsula">Peninsula</option>
-                <option value="san-francisco">San Francisco</option>
-                <option value="flexible">Flexible</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <input type="text" name="availability" placeholder="Preferred days &amp; times *" aria-label="Preferred days and times" required>
-            </div>
-          </div>
-          <div class="form-group">
-            <textarea name="message" placeholder="Anything else I should know? (optional)" aria-label="Message (optional)"></textarea>
-          </div>
-          <div class="contact-form__submit">
-            <button type="submit" class="btn btn--primary">Request a session</button>
-          </div>
-        </form>
+        <h3 class="handstands__request-title">Book a session</h3>
+        <p class="text-muted">Pick a session type and a time that suits you. I&rsquo;ll confirm your request, or suggest another time if that one doesn&rsquo;t work.</p>
+        <div id="cal-handstands" class="cal-embed" data-cal-link="mmmarco"></div>
+        <p class="cal-embed__fallback">Calendar not loading? <a href="https://cal.com/mmmarco" target="_blank" rel="noopener">Book on cal.com/mmmarco</a></p>
       </div>
     </div>
   </section>
@@ -394,5 +336,6 @@ q-376 -261 -468 -325q-10 -7 -42.5 -30.5t-54 -38t-52 -32.5t-57.5 -27t-50 -9h-1h-1
   </footer>
 
   <script src="/js/main.js"></script>
+  <script src="/js/cal-embed.js"></script>
 </body>
 </html>
