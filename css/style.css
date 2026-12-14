@@ -1336,14 +1336,11 @@ ul, ol {
   }
 
   /* Edge to edge on a phone: cancels the container's 24px gutters, so the
-     photo runs the full width of the screen. */
+     photo runs the full width of the screen. It keeps its rounded corners,
+     like the cards below. */
   .handstands__photo {
     margin-left: -24px;
     margin-right: -24px;
-  }
-
-  .handstands__photo img {
-    border-radius: 0;
   }
 
   .hero--full {
