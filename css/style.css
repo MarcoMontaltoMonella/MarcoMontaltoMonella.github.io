@@ -974,49 +974,12 @@ ul, ol {
   margin-bottom: 8px;
 }
 
-.cal-types {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 24px;
-}
-
-.cal-type {
-  padding: 10px 20px;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--color-text);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: background var(--transition), color var(--transition),
-              border-color var(--transition);
-}
-
-.cal-type:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.cal-type.is-active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #fff;
-}
-
 .cal-embed {
   width: 100%;
   max-width: 1000px;
   margin: 32px auto 0;
   overflow: auto;
   border-radius: var(--radius-lg);
-}
-
-.cal-embed__pane[hidden] {
-  display: none;
 }
 
 .cal-embed__fallback {
@@ -1370,6 +1333,14 @@ ul, ol {
 
   .section__header {
     margin-bottom: 40px;
+  }
+
+  /* Edge to edge on a phone: cancels the container's 24px gutters, so the
+     photo runs the full width of the screen. It keeps its rounded corners,
+     like the cards below. */
+  .handstands__photo {
+    margin-left: -24px;
+    margin-right: -24px;
   }
 
   .hero--full {
