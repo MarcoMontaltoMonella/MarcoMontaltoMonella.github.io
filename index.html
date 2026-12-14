@@ -71,6 +71,7 @@
         <li><a href="#why">Why</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#handstands">Handstands</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="/blog/">Blog</a></li>
       </ul>
@@ -210,7 +211,7 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
           <li>Insatiable learner who loves to teach and mentor others</li>
           <li>Former Core Data PE at <a href="https://engineering.fb.com">Meta</a></li>
           <li>Studied at <a href="https://www.nyu.edu">NYU</a>, <a href="https://www.stanford.edu">Stanford</a> &amp; <a href="https://www.polito.it/">PoliTo</a></li>
-          <li>Handstands and yoga sculpt instructor &amp; writing my first book</li>
+          <li><a href="#handstands">Handstands</a> and yoga sculpt instructor &amp; writing my first book</li>
           <li>Passionate chef &mdash; investor &amp; advisor at <strong>Nonna Gnocchi</strong>, championing Italian cuisine</li>
           <li>Gymnastics, beach volleyball &amp; running keep me active</li>
         </ul>
@@ -222,6 +223,114 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
     </div>
   </section>
 
+  <!-- Handstand Coaching Section -->
+  <section id="handstands" class="section section--alt">
+    <div class="container">
+      <div class="section__header fade-in">
+        <h2 class="section__title">Learn to Handstand</h2>
+        <p class="section__subtitle">Private and small-group handstand coaching around the Bay Area. Any level welcome.</p>
+      </div>
+      <div class="handstands__intro fade-in">
+        <p>I&rsquo;ve been doing gymnastics for 16 years, and I love helping people get upside down. Whether you&rsquo;ve never kicked up before or you&rsquo;re chasing a steady freestanding hold, we&rsquo;ll start from where you are and build from there.</p>
+        <ul class="handstands__levels">
+          <li><strong>Getting started:</strong> wrist prep, safe bailing and your first kick-ups</li>
+          <li><strong>Finding balance:</strong> wall drills and your first seconds off the wall</li>
+          <li><strong>Freestanding:</strong> longer, cleaner holds with good alignment</li>
+          <li><strong>Advanced:</strong> press handstands and one-arm progressions</li>
+        </ul>
+        <p>Sessions are an hour long, in Santa Clara, the Peninsula or San Francisco, outdoors in a park or at a gym.</p>
+      </div>
+
+      <div class="pricing fade-in">
+        <div class="price-card">
+          <h3 class="price-card__title">Private</h3>
+          <p class="price-card__people">1 person</p>
+          <p class="price-card__price">$90<span>/hour</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Duo</h3>
+          <p class="price-card__people">2 people</p>
+          <p class="price-card__price">$130<span>/hour total</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Small group</h3>
+          <p class="price-card__people">3&ndash;4 people</p>
+          <p class="price-card__price">$45<span>/person/hour</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Group</h3>
+          <p class="price-card__people">5&ndash;8 people, in a park</p>
+          <p class="price-card__price">$35<span>/person/hour</span></p>
+        </div>
+      </div>
+
+      <div class="handstands__request fade-in">
+        <h3 class="handstands__request-title">Request a session</h3>
+        <p class="text-muted">Tell me a bit about yourself and when you&rsquo;re free, and I&rsquo;ll get back to you to set up a time.</p>
+        <form class="contact-form contact-form--light js-formspree" id="handstandForm" action="https://formspree.io/f/mknqeovl" method="POST">
+          <div class="contact-form__message contact-form__message--success" role="status">
+            Thanks for your request! I&rsquo;ll be in touch soon to find a time that works.
+          </div>
+          <div class="contact-form__message contact-form__message--error" role="alert">
+            Your request could not be sent. Please try again, or use the contact form below.
+          </div>
+          <input type="hidden" name="_subject" value="Handstand session request">
+          <!-- Honeypot: real users never see this; bots that fill it are silently rejected by Formspree -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="contact-form__row">
+            <div class="form-group">
+              <input type="text" name="name" placeholder="Your Name *" aria-label="Your name" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Your Email *" aria-label="Your email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="contact-form__row">
+            <div class="form-group">
+              <select name="people" aria-label="Number of people" required>
+                <option value="" disabled selected>Number of people *</option>
+                <option value="1">1 (private)</option>
+                <option value="2">2 (duo)</option>
+                <option value="3-4">3&ndash;4 (small group)</option>
+                <option value="5-8">5&ndash;8 (group, in a park)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <select name="level" aria-label="Current handstand level" required>
+                <option value="" disabled selected>Current level *</option>
+                <option value="never-tried">Never tried a handstand</option>
+                <option value="kick-ups">Kick-ups and wall work</option>
+                <option value="some-balance">A few seconds off the wall</option>
+                <option value="freestanding">Freestanding holds</option>
+                <option value="advanced">Working on press or one-arm</option>
+              </select>
+            </div>
+          </div>
+          <div class="contact-form__row">
+            <div class="form-group">
+              <select name="area" aria-label="Preferred area" required>
+                <option value="" disabled selected>Preferred area *</option>
+                <option value="santa-clara">Santa Clara / South Bay</option>
+                <option value="peninsula">Peninsula</option>
+                <option value="san-francisco">San Francisco</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <input type="text" name="availability" placeholder="Preferred days &amp; times *" aria-label="Preferred days and times" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <textarea name="message" placeholder="Anything else I should know? (optional)" aria-label="Message (optional)"></textarea>
+          </div>
+          <div class="contact-form__submit">
+            <button type="submit" class="btn btn--primary">Request a session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Section -->
   <section id="contact" class="section contact">
     <div class="container">
@@ -229,7 +338,7 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
         <h2 class="section__title">Contact me</h2>
         <p class="section__subtitle">or use my <a href="/pgpkey.html">public PGP/GPG key</a> for extra security</p>
       </div>
-      <form class="contact-form fade-in" id="contactForm" action="https://formspree.io/f/mknqeovl" method="POST">
+      <form class="contact-form js-formspree fade-in" id="contactForm" action="https://formspree.io/f/mknqeovl" method="POST">
         <div id="form-success" class="contact-form__message contact-form__message--success">
           Thank you for contacting me!
         </div>

@@ -183,6 +183,43 @@ console.log("\n=== About section (on homepage) ===");
 }
 
 // ===================================================================
+console.log("\n=== Handstand coaching (on homepage) ===");
+// ===================================================================
+{
+  const html = readFile("index.html");
+
+  assert(html.includes('id="handstands"'), "homepage has #handstands anchor");
+  assert(html.includes("Learn to Handstand"), "has Learn to Handstand heading");
+  assert(html.includes("16 years"), "mentions 16 years of gymnastics");
+  assert(html.includes('href="#handstands">Handstands<'), "homepage nav links to handstands");
+
+  // Pricing tiers
+  for (const price of ["$90", "$130", "$45", "$35"]) {
+    assert(html.includes(price), `lists ${price} price`);
+  }
+
+  // Request form: Formspree + honeypot + required fields, no plain-text email
+  const start = html.indexOf('id="handstandForm"');
+  const end = html.indexOf("</form>", start);
+  assert(start !== -1 && end !== -1, "has handstand request form");
+  const form = html.slice(start, end);
+  assert(form.includes('action="https://formspree.io/f/'), "request form posts to Formspree");
+  assert(form.includes('name="_gotcha"'), "request form has spam honeypot");
+  assert(form.includes('name="_subject"'), "request form sets an email subject");
+  for (const field of ["name", "email", "people", "level", "area", "availability", "message"]) {
+    assert(form.includes(`name="${field}"`), `request form has ${field} field`);
+  }
+  assert(!form.includes("@mmmarco.com"), "request form has no plain-text email address");
+  assert(html.includes('js-formspree" id="handstandForm"'), "request form uses the AJAX handler");
+
+  // Other pages link to the section
+  for (const p of ["contact/index.html", "blog/index.html", "404.html", "pgpkey.html",
+                   "post/how-claude-rebuilt-this-website/index.html"]) {
+    assert(readFile(p).includes('href="/#handstands"'), `${p}: nav links to handstands`);
+  }
+}
+
+// ===================================================================
 console.log("\n=== Contact (contact/index.html) ===");
 // ===================================================================
 {

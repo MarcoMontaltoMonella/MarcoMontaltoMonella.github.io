@@ -861,6 +861,172 @@ ul, ol {
 }
 
 
+/* Selects share the input look */
+.form-group select {
+  width: 100%;
+  padding: 16px 44px 16px 20px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-group select:invalid {
+  color: var(--color-text-lighter);
+}
+
+.form-group select option {
+  color: var(--color-text);
+}
+
+.form-group select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13,148,136,0.15);
+}
+
+/* Form on a light background (handstand request) */
+.contact-form--light .form-group input,
+.contact-form--light .form-group textarea,
+.contact-form--light .form-group select {
+  border-color: var(--color-border);
+}
+
+.contact-form--light .form-group input:focus,
+.contact-form--light .form-group textarea:focus,
+.contact-form--light .form-group select:focus {
+  border-color: var(--color-primary);
+}
+
+.contact-form--light .form-group textarea {
+  min-height: 120px;
+}
+
+.contact-form--light .contact-form__message--success {
+  background: var(--color-accent-soft);
+  color: var(--color-primary-dark);
+}
+
+.contact-form--light .contact-form__message--error {
+  background: rgba(239,68,68,0.1);
+  color: #b91c1c;
+}
+
+
+/* ============================================
+   11b. Handstand Coaching
+   ============================================ */
+.handstands__intro {
+  max-width: var(--max-width-narrow);
+  margin: 0 auto 48px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.handstands__intro p {
+  margin-bottom: 1rem;
+}
+
+.handstands__levels {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.handstands__levels li {
+  position: relative;
+  padding: 6px 0 6px 28px;
+}
+
+.handstands__levels li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+}
+
+.handstands__levels strong {
+  color: var(--color-dark);
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.price-card {
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.price-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.price-card__title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 4px;
+}
+
+.price-card__people {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.price-card__price {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.price-card__price span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+}
+
+.handstands__request {
+  text-align: center;
+}
+
+.handstands__request-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 8px;
+}
+
+.handstands__request .contact-form {
+  margin-top: 32px;
+  text-align: left;
+}
+
+
 /* ============================================
    12. Blog Listing
    ============================================ */
