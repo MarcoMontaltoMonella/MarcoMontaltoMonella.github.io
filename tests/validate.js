@@ -195,10 +195,15 @@ console.log("\n=== Handstands (handstands/index.html) ===");
   assert(html.includes("Learn to Handstand"), "has Learn to Handstand heading");
   assert(html.includes("16 years"), "mentions 16 years of gymnastics");
 
-  // Pricing tiers
-  for (const price of ["$90", "$130", "$45", "$35"]) {
+  // Pricing tiers — every tier quotes the same unit, per person per hour
+  for (const price of ["$90", "$65", "$45", "$35"]) {
     assert(html.includes(price), `lists ${price} price`);
   }
+  assert(
+    (html.match(/<span>\/person\/hour<\/span>/g) || []).length === 4,
+    "all four tiers are priced per person, per hour"
+  );
+  assert(!/\/hour total/.test(html), "no per-session total pricing left");
 
   // Booking: Cal.com inline embed with a plain-link fallback, CSP allows it
   assert(html.includes('id="cal-handstands"'), "has Cal.com booking embed container");
