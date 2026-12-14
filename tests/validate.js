@@ -183,15 +183,17 @@ console.log("\n=== About section (on homepage) ===");
 }
 
 // ===================================================================
-console.log("\n=== Handstand coaching (on homepage) ===");
+console.log("\n=== Handstands (handstands/index.html) ===");
 // ===================================================================
 {
-  const html = readFile("index.html");
+  assert(fileExists("handstands/index.html"), "standalone /handstands/ page exists");
 
-  assert(html.includes('id="handstands"'), "homepage has #handstands anchor");
+  const html = readFile("handstands/index.html");
+
+  assert(html.includes("<title>Handstands — Marco Montalto Monella</title>"), "has page title");
+  assert(html.includes('href="https://mmmarco.com/handstands/"'), "has canonical link");
   assert(html.includes("Learn to Handstand"), "has Learn to Handstand heading");
   assert(html.includes("16 years"), "mentions 16 years of gymnastics");
-  assert(html.includes('href="#handstands">Handstands<'), "homepage nav links to handstands");
 
   // Pricing tiers
   for (const price of ["$90", "$130", "$45", "$35"]) {
@@ -209,10 +211,32 @@ console.log("\n=== Handstand coaching (on homepage) ===");
   assert(/frame-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com booking iframe");
   assert(!/<script>[^<]*Cal\(/.test(html), "no inline Cal.com script (CSP-safe)");
 
-  // Other pages link to the section
-  for (const p of ["contact/index.html", "blog/index.html", "404.html", "pgpkey.html",
+  // Shared chrome
+  assert(html.includes(">Home<"), "has Home navigation link");
+  assert(html.includes('href="/handstands/" class="active"'), "nav marks Handstands active");
+  assert(html.includes("icon--linkedin"), "footer has LinkedIn icon");
+  assert(html.includes("icon--github"), "footer has GitHub icon");
+  assert(html.includes("G-XXH6Y7X45B"), "has GA4 tag");
+  assert(!html.includes("https://mmmarco.com/css"), "no absolute CSS paths");
+
+  // Asset files exist
+  for (const asset of extractLocalPaths(html)) {
+    assert(fileExists(asset), `asset exists: ${asset}`);
+  }
+
+  // Moved off the homepage: the landing page no longer carries the section
+  const home = readFile("index.html");
+  assert(!home.includes('id="handstands"'), "homepage no longer has the handstand section");
+  assert(!home.includes("Learn to Handstand"), "homepage no longer has the handstand heading");
+  assert(!home.includes("cal-embed.js"), "homepage no longer loads the Cal.com embed");
+  assert(home.includes('href="/handstands/">Handstands<'), "homepage nav links to /handstands/");
+
+  // Every page links to the standalone page, none to the old anchor
+  for (const p of ["index.html", "contact/index.html", "blog/index.html", "404.html", "pgpkey.html",
                    "post/how-claude-rebuilt-this-website/index.html"]) {
-    assert(readFile(p).includes('href="/#handstands"'), `${p}: nav links to handstands`);
+    const page = readFile(p);
+    assert(page.includes('href="/handstands/"'), `${p}: nav links to /handstands/`);
+    assert(!page.includes("#handstands"), `${p}: no stale #handstands anchor`);
   }
 }
 
@@ -300,6 +324,7 @@ console.log("\n=== Security headers (CSP / Referrer-Policy meta) ===");
     "404.html",
     "pgpkey.html",
     "blog/index.html",
+    "handstands/index.html",
     "post/how-claude-rebuilt-this-website/index.html",
   ];
   for (const p of pages) {
@@ -362,6 +387,10 @@ console.log("\n=== SEO ===");
   assert(sitemap.includes("<urlset"), "sitemap.xml is a valid urlset");
   assert(sitemap.includes("https://mmmarco.com/"), "sitemap lists homepage");
   assert(
+    sitemap.includes("https://mmmarco.com/handstands/"),
+    "sitemap lists the handstands page"
+  );
+  assert(
     sitemap.includes("https://mmmarco.com/post/how-claude-rebuilt-this-website/"),
     "sitemap lists blog post"
   );
@@ -381,6 +410,7 @@ console.log("\n=== SEO ===");
     llms.includes("/post/how-claude-rebuilt-this-website/"),
     "llms.txt lists blog post"
   );
+  assert(llms.includes("/handstands/"), "llms.txt lists the handstands page");
 }
 
 // ===================================================================

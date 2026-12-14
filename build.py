@@ -35,6 +35,7 @@ SITE_URL = "https://mmmarco.com"
 STATIC_PAGES = [
     ("/", "monthly", "1.0"),
     ("/blog/", "weekly", "0.8"),
+    ("/handstands/", "monthly", "0.8"),
     ("/contact/", "yearly", "0.5"),
     ("/pgpkey.html", "yearly", "0.3"),
 ]
@@ -281,7 +282,7 @@ POST_TEMPLATE = """\
       <ul class="nav__links">
         <li><a href="/">Home</a></li>
         <li><a href="/#about">About</a></li>
-        <li><a href="/#handstands">Handstands</a></li>
+        <li><a href="/handstands/">Handstands</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -393,7 +394,7 @@ h64q66 0 113 -47t47 -113v-96h128q52 0 90 -38t38 -90z"/></svg> {p['date_formatted
       <ul class="nav__links">
         <li><a href="/">Home</a></li>
         <li><a href="/#about">About</a></li>
-        <li><a href="/#handstands">Handstands</a></li>
+        <li><a href="/handstands/">Handstands</a></li>
         <li><a href="/blog/" class="active">Blog</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -501,6 +502,9 @@ def generate_llms(posts):
         "his journey, and how to get in touch.\n"
         f"- [Blog]({SITE_URL}/blog/): Thoughts on software engineering, "
         "technology, and life.\n"
+        f"- [Handstands]({SITE_URL}/handstands/): Private and small-group "
+        "handstand coaching in the SF Bay Area — levels, pricing, and "
+        "online booking.\n"
         f"- [Contact]({SITE_URL}/contact/): Contact form for getting in touch.\n\n"
         "## Blog posts\n\n"
         + "\n".join(post_lines)
