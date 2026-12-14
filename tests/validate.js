@@ -207,8 +207,21 @@ console.log("\n=== Handstands (handstands/index.html) ===");
 
   // Booking: Cal.com inline embed with a plain-link fallback, CSP allows it
   assert(html.includes('id="cal-handstands"'), "has Cal.com booking embed container");
-  assert(html.includes('data-cal-link="mmmarco"'), "embed points at cal.com/mmmarco");
+  assert(html.includes('data-cal-user="mmmarco"'), "embed books against the mmmarco account");
   assert(html.includes('href="https://cal.com/mmmarco"'), "has plain cal.com fallback link");
+
+  // One event type at a time, chosen by tabs — embedding the profile page
+  // would draw Cal.com's organiser card (avatar, name, socials) above the list.
+  for (const slug of ["1-1-handstand-coaching", "session-for-two", "small-group"]) {
+    assert(html.includes(`data-cal-slug="${slug}"`), `has a session-type tab for ${slug}`);
+  }
+  assert((html.match(/class="cal-type[ "]/g) || []).length === 3, "has exactly three session-type tabs");
+  assert(html.includes('role="tablist"'), "session-type tabs are a tablist");
+  assert(!html.includes('data-cal-link="mmmarco"'), "does not embed the bare cal.com profile page");
+
+  const calJs = readFile("js/cal-embed.js");
+  assert(calJs.includes("hideEventTypeDetails: true"), "embed hides the Cal.com organiser card");
+  assert(calJs.includes("data-cal-slug"), "embed script reads the tab slugs");
   assert(html.includes('<script src="/js/cal-embed.js"></script>'), "loads the Cal.com embed script");
   assert(fileExists("js/cal-embed.js"), "js/cal-embed.js exists");
   assert(!html.includes('id="handstandForm"'), "no separate handstand request form");
