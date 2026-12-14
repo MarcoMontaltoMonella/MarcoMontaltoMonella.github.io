@@ -901,6 +901,28 @@ ul, ol {
   color: var(--color-dark);
 }
 
+.handstands__photo {
+  /* Matches the intro column above it; at full container width the photo's
+     tall 4:3 frame would dominate the page. */
+  margin: 0 auto 48px;
+  max-width: var(--max-width-narrow);
+}
+
+.handstands__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.handstands__photo figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
 .pricing {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
