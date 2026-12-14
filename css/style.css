@@ -916,13 +916,6 @@ ul, ol {
   box-shadow: var(--shadow-lg);
 }
 
-.handstands__photo figcaption {
-  margin-top: 12px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--color-text-light);
-}
-
 .pricing {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
