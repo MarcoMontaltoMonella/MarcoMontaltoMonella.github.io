@@ -65,14 +65,16 @@
     });
   }
 
-  /* ── Contact form (Formspree, AJAX) ── */
-  var form = document.getElementById('contactForm');
-  if (form) {
+  /* ── Forms (Formspree, AJAX) ── */
+  document.querySelectorAll('form.js-formspree').forEach(function (form) {
+    var successEl = form.querySelector('.contact-form__message--success');
+    var errorEl = form.querySelector('.contact-form__message--error');
+    var submitBtn = form.querySelector('button[type="submit"]');
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var successEl = document.getElementById('form-success');
-      var errorEl = document.getElementById('form-error');
       var data = new FormData(form);
+      if (submitBtn) { submitBtn.disabled = true; }
 
       fetch(form.action, {
         method: 'POST',
@@ -89,7 +91,13 @@
       }).catch(function () {
         if (errorEl) { errorEl.style.display = 'block'; }
         if (successEl) { successEl.style.display = 'none'; }
+      }).then(function () {
+        if (submitBtn) { submitBtn.disabled = false; }
+        var shown = (successEl && successEl.style.display === 'block') ? successEl : errorEl;
+        if (shown && shown.scrollIntoView) {
+          shown.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
     });
-  }
+  });
 })();

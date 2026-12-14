@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://app.cal.com; frame-src https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://formspree.io https://app.cal.com; form-action 'self' https://formspree.io; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Marco Montalto Monella — software engineer and multidisciplinary builder: I can build anything tech, teach yoga sculpt, cook, write, and invest in Italian cuisine. Personal website and blog.">
@@ -71,6 +71,7 @@
         <li><a href="#why">Why</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#handstands">Handstands</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="/blog/">Blog</a></li>
       </ul>
@@ -210,7 +211,7 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
           <li>Insatiable learner who loves to teach and mentor others</li>
           <li>Former Core Data PE at <a href="https://engineering.fb.com">Meta</a></li>
           <li>Studied at <a href="https://www.nyu.edu">NYU</a>, <a href="https://www.stanford.edu">Stanford</a> &amp; <a href="https://www.polito.it/">PoliTo</a></li>
-          <li>Handstands and yoga sculpt instructor &amp; writing my first book</li>
+          <li><a href="#handstands">Handstands</a> and yoga sculpt instructor &amp; writing my first book</li>
           <li>Passionate chef &mdash; investor &amp; advisor at <strong>Nonna Gnocchi</strong>, championing Italian cuisine</li>
           <li>Gymnastics, beach volleyball &amp; running keep me active</li>
         </ul>
@@ -222,6 +223,56 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
     </div>
   </section>
 
+  <!-- Handstand Coaching Section -->
+  <section id="handstands" class="section section--alt">
+    <div class="container">
+      <div class="section__header fade-in">
+        <h2 class="section__title">Learn to Handstand</h2>
+        <p class="section__subtitle">Private and small-group handstand coaching around the Bay Area. Any level welcome.</p>
+      </div>
+      <div class="handstands__intro fade-in">
+        <p>I&rsquo;ve been doing gymnastics for 16 years, and I love helping people get upside down. Whether you&rsquo;ve never kicked up before or you&rsquo;re chasing a steady freestanding hold, we&rsquo;ll start from where you are and build from there.</p>
+        <ul class="handstands__levels">
+          <li><strong>Getting started:</strong> wrist prep, safe bailing and your first kick-ups</li>
+          <li><strong>Finding balance:</strong> wall drills and your first seconds off the wall</li>
+          <li><strong>Freestanding:</strong> longer, cleaner holds with good alignment</li>
+          <li><strong>Advanced:</strong> press handstands and one-arm progressions</li>
+        </ul>
+        <p>Sessions are an hour long, in Santa Clara, the Peninsula or San Francisco, outdoors in a park or at a gym.</p>
+      </div>
+
+      <div class="pricing fade-in">
+        <div class="price-card">
+          <h3 class="price-card__title">Private</h3>
+          <p class="price-card__people">1 person</p>
+          <p class="price-card__price">$90<span>/hour</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Duo</h3>
+          <p class="price-card__people">2 people</p>
+          <p class="price-card__price">$130<span>/hour total</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Small group</h3>
+          <p class="price-card__people">3&ndash;4 people</p>
+          <p class="price-card__price">$45<span>/person/hour</span></p>
+        </div>
+        <div class="price-card">
+          <h3 class="price-card__title">Group</h3>
+          <p class="price-card__people">5&ndash;8 people, in a park</p>
+          <p class="price-card__price">$35<span>/person/hour</span></p>
+        </div>
+      </div>
+
+      <div class="handstands__request fade-in">
+        <h3 class="handstands__request-title">Book a session</h3>
+        <p class="text-muted">Pick a session type and a time that suits you. I&rsquo;ll confirm your request, or suggest another time if that one doesn&rsquo;t work.</p>
+        <div id="cal-handstands" class="cal-embed" data-cal-link="mmmarco"></div>
+        <p class="cal-embed__fallback">Calendar not loading? <a href="https://cal.com/mmmarco" target="_blank" rel="noopener">Book on cal.com/mmmarco</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact Section -->
   <section id="contact" class="section contact">
     <div class="container">
@@ -229,7 +280,7 @@ q-5 -5 -6 -15t-2 -13q-7 5 0 17.5t2 18.5q-3 6 -10.5 4.5t-12 -4.5t-11.5 -8.5t-9 -6
         <h2 class="section__title">Contact me</h2>
         <p class="section__subtitle">or use my <a href="/pgpkey.html">public PGP/GPG key</a> for extra security</p>
       </div>
-      <form class="contact-form fade-in" id="contactForm" action="https://formspree.io/f/mknqeovl" method="POST">
+      <form class="contact-form js-formspree fade-in" id="contactForm" action="https://formspree.io/f/mknqeovl" method="POST">
         <div id="form-success" class="contact-form__message contact-form__message--success">
           Thank you for contacting me!
         </div>
@@ -285,5 +336,6 @@ q-376 -261 -468 -325q-10 -7 -42.5 -30.5t-54 -38t-52 -32.5t-57.5 -27t-50 -9h-1h-1
   </footer>
 
   <script src="/js/main.js"></script>
+  <script src="/js/cal-embed.js"></script>
 </body>
 </html>

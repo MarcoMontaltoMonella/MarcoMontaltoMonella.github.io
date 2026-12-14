@@ -183,6 +183,40 @@ console.log("\n=== About section (on homepage) ===");
 }
 
 // ===================================================================
+console.log("\n=== Handstand coaching (on homepage) ===");
+// ===================================================================
+{
+  const html = readFile("index.html");
+
+  assert(html.includes('id="handstands"'), "homepage has #handstands anchor");
+  assert(html.includes("Learn to Handstand"), "has Learn to Handstand heading");
+  assert(html.includes("16 years"), "mentions 16 years of gymnastics");
+  assert(html.includes('href="#handstands">Handstands<'), "homepage nav links to handstands");
+
+  // Pricing tiers
+  for (const price of ["$90", "$130", "$45", "$35"]) {
+    assert(html.includes(price), `lists ${price} price`);
+  }
+
+  // Booking: Cal.com inline embed with a plain-link fallback, CSP allows it
+  assert(html.includes('id="cal-handstands"'), "has Cal.com booking embed container");
+  assert(html.includes('data-cal-link="mmmarco"'), "embed points at cal.com/mmmarco");
+  assert(html.includes('href="https://cal.com/mmmarco"'), "has plain cal.com fallback link");
+  assert(html.includes('<script src="/js/cal-embed.js"></script>'), "loads the Cal.com embed script");
+  assert(fileExists("js/cal-embed.js"), "js/cal-embed.js exists");
+  assert(!html.includes('id="handstandForm"'), "no separate handstand request form");
+  assert(/script-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com embed script");
+  assert(/frame-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com booking iframe");
+  assert(!/<script>[^<]*Cal\(/.test(html), "no inline Cal.com script (CSP-safe)");
+
+  // Other pages link to the section
+  for (const p of ["contact/index.html", "blog/index.html", "404.html", "pgpkey.html",
+                   "post/how-claude-rebuilt-this-website/index.html"]) {
+    assert(readFile(p).includes('href="/#handstands"'), `${p}: nav links to handstands`);
+  }
+}
+
+// ===================================================================
 console.log("\n=== Contact (contact/index.html) ===");
 // ===================================================================
 {
