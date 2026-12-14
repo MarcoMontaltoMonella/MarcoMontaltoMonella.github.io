@@ -1372,6 +1372,17 @@ ul, ol {
     margin-bottom: 40px;
   }
 
+  /* Edge to edge on a phone: cancels the container's 24px gutters, so the
+     photo runs the full width of the screen. */
+  .handstands__photo {
+    margin-left: -24px;
+    margin-right: -24px;
+  }
+
+  .handstands__photo img {
+    border-radius: 0;
+  }
+
   .hero--full {
     min-height: 85vh;
   }
