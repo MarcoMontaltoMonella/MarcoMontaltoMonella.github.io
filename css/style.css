@@ -902,10 +902,8 @@ ul, ol {
 }
 
 .handstands__photo {
-  /* Matches the intro column above it; at full container width the photo's
-     tall 4:3 frame would dominate the page. */
+  /* Full content width, lining up with the pricing cards below. */
   margin: 0 auto 48px;
-  max-width: var(--max-width-narrow);
 }
 
 .handstands__photo img {
