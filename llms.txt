@@ -8,6 +8,7 @@ Marco believes he can build anything tech, from large-scale software to hardware
 
 - [Home](https://mmmarco.com/): Overview of who Marco is, what drives him, his journey, and how to get in touch.
 - [Blog](https://mmmarco.com/blog/): Thoughts on software engineering, technology, and life.
+- [Handstands](https://mmmarco.com/handstands/): Private and small-group handstand coaching in the SF Bay Area — levels, pricing, and online booking.
 - [Contact](https://mmmarco.com/contact/): Contact form for getting in touch.
 
 ## Blog posts
