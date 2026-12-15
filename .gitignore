@@ -8,3 +8,8 @@ __pycache__/
 # Claude Code local files (machine-specific; never publish)
 .claude/settings.local.json
 .claude/launch.json
+
+# Cloudflare Wrangler local state
+.wrangler/
+.dev.vars*
+node_modules/

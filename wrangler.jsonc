@@ -1,0 +1,24 @@
+// Cloudflare Workers config for mmmarco.com.
+//
+// The site is plain static files committed to this repo (build.py output is
+// committed too), so there is no build step: the Worker serves the repo root
+// as static assets. Files that should not be public are listed in
+// .assetsignore.
+//
+// Not live yet: GitHub Pages still serves mmmarco.com until the custom domain
+// is attached to this Worker in Cloudflare (see the switch-over checklist in
+// the PR that added this file).
+{
+  "name": "mmmarco-website",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": ".",
+    // Serve 404.html with a 404 status for unknown paths, like GitHub Pages.
+    "not_found_handling": "404-page",
+    // /blog/ -> blog/index.html, /handstands -> /handstands/.
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

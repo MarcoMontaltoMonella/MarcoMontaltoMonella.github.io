@@ -431,6 +431,25 @@ console.log("\n=== Build system ===");
 }
 
 // ===================================================================
+console.log("\n=== Cloudflare Worker (static assets) ===");
+// ===================================================================
+{
+  assert(fileExists("wrangler.jsonc"), "wrangler.jsonc exists");
+  const wrangler = readFile("wrangler.jsonc");
+  assert(/"directory":\s*"\."/.test(wrangler), "Worker serves the repo root as assets");
+  assert(wrangler.includes('"404-page"'), "unknown paths get 404.html");
+
+  assert(fileExists(".assetsignore"), ".assetsignore exists");
+  const ignored = readFile(".assetsignore")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith("#"));
+  for (const entry of [".git", "build.py", "_posts", "tests", "package.json", "wrangler.jsonc", "CNAME"]) {
+    assert(ignored.includes(entry), `.assetsignore keeps ${entry} off the site`);
+  }
+}
+
+// ===================================================================
 // Summary
 // ===================================================================
 console.log(`\n${"=".repeat(50)}`);
