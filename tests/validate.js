@@ -68,7 +68,7 @@ console.log("\n=== Homepage (index.html) ===");
   assert(html.includes("<title>Marco Montalto Monella</title>"), "has title");
 
   // Modern design — no old frameworks
-  assert(html.includes("Big+Shoulders+Display"), "loads Big Shoulders Display");
+  assert(html.includes("family=Archivo:wdth"), "loads Archivo (condensed width)");
   assert(html.includes("Atkinson+Hyperlegible"), "loads Atkinson Hyperlegible");
   assert(!html.includes("Kaushan"), "no Kaushan Script font");
   assert(!html.includes("bootstrap"), "no Bootstrap references");
@@ -358,7 +358,7 @@ console.log("\n=== CSS (css/style.css) ===");
   assert(!css.includes("#0d9488"), "no old teal (#0d9488)");
 
   // Fonts
-  assert(css.includes("Big Shoulders Display"), "uses Big Shoulders Display for display type");
+  assert(css.includes("'Archivo'") && css.includes("font-stretch: 75%"), "uses Archivo Condensed for display type");
   assert(css.includes("Atkinson Hyperlegible"), "uses Atkinson Hyperlegible for body text");
   assert(!css.includes("Kaushan"), "no Kaushan Script");
 

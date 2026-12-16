@@ -1,7 +1,7 @@
 /*
  * mmmarco.com stylesheet
  * "Flip" design: warm paper, ink rules, Riviera azure accent.
- * Display type: Big Shoulders Display. Body type: Atkinson Hyperlegible.
+ * Display type: Archivo Condensed. Body type: Atkinson Hyperlegible.
  */
 
 /* ============================================
@@ -24,7 +24,7 @@
   --color-border: var(--color-ink);
   --color-bg: var(--color-paper);
 
-  --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-display: 'Archivo', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --font-sans: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
@@ -100,7 +100,8 @@ textarea:focus-visible {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   line-height: 1;
   color: inherit;
   text-transform: uppercase;
@@ -216,7 +217,8 @@ ul, ol {
 
 .nav__brand {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 2rem;
   line-height: 1;
   text-transform: uppercase;
@@ -241,6 +243,7 @@ ul, ol {
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
   font-size: 1rem;
   letter-spacing: 0.08em;
@@ -261,6 +264,7 @@ ul, ol {
 
 .nav__links a {
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
   text-transform: uppercase;
   text-decoration: none;
@@ -336,8 +340,8 @@ ul, ol {
 }
 
 .hero__title {
-  font-size: clamp(3.5rem, 11vw, 7rem);
-  line-height: 0.9;
+  font-size: clamp(2.75rem, 13vw, 6rem);
+  line-height: 0.92;
   margin: 0 0 14px;
 }
 
@@ -421,8 +425,8 @@ ul, ol {
 }
 
 .intro__name {
-  font-size: clamp(3.5rem, 20vw, 8rem);
-  line-height: 0.88;
+  font-size: clamp(2.75rem, 17.5vw, 7rem);
+  line-height: 0.9;
   margin: 0;
 }
 
@@ -474,7 +478,7 @@ ul, ol {
   }
 
   .intro__name {
-    font-size: clamp(5.5rem, 10.5vw, 8rem);
+    font-size: clamp(4rem, 9.5vw, 7.25rem);
   }
 
   .portrait img {
@@ -502,7 +506,8 @@ ul, ol {
 
 .drives__num {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 2.2rem;
   line-height: 1;
   color: var(--color-accent);
@@ -574,7 +579,8 @@ ul, ol {
 
 .tile__title {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 1.9rem;
   line-height: 1;
   text-transform: uppercase;
@@ -654,7 +660,8 @@ ul, ol {
 .move__main-title {
   display: block;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 1.75rem;
   line-height: 1;
   text-transform: uppercase;
@@ -686,9 +693,10 @@ ul, ol {
 .move__also-title {
   display: block;
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
-  font-size: 1.05rem;
-  line-height: 1.05;
+  font-size: 0.85rem;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
@@ -726,7 +734,7 @@ ul, ol {
   }
 
   .move__also-title {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
 
   .move__also-text {
@@ -754,6 +762,7 @@ ul, ol {
   border-top: var(--rule);
   text-decoration: none;
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
   font-size: 1.9rem;
   line-height: 1.1;
@@ -818,6 +827,7 @@ ul, ol {
 
 .timeline__date {
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
   font-size: 1.1rem;
   letter-spacing: 0.04em;
@@ -845,7 +855,8 @@ ul, ol {
 
 .timeline__marker--text {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 2rem;
   line-height: 1;
   text-transform: uppercase;
@@ -1017,7 +1028,8 @@ ul, ol {
 
 .handstands__levels strong {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 1.25rem;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -1055,7 +1067,8 @@ ul, ol {
 
 .price-card__price {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 2.6rem;
   line-height: 1;
   margin: 0;
@@ -1282,6 +1295,7 @@ ul, ol {
 
 .article-nav a {
   font-family: var(--font-display);
+  font-stretch: 75%;
   font-weight: 800;
   font-size: 1.4rem;
   text-transform: uppercase;
@@ -1308,7 +1322,8 @@ ul, ol {
 
 .footer__mmm {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: 3.5rem;
   line-height: 0.8;
   text-transform: uppercase;
@@ -1371,7 +1386,8 @@ ul, ol {
 
 .error-page__code {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-stretch: 75%;
+  font-weight: 800;
   font-size: clamp(7rem, 30vw, 14rem);
   line-height: 0.85;
   color: var(--color-accent);
