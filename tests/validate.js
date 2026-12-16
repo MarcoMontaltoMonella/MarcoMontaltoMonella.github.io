@@ -123,7 +123,7 @@ console.log("\n=== Homepage (index.html) ===");
   // Asset files exist
   const assets = extractLocalPaths(html);
   for (const asset of assets) {
-    assert(fileExists(asset), `asset exists: ${asset}`);
+    assert(fileExists(asset.split("?")[0]), `asset exists: ${asset}`);
   }
 }
 
@@ -210,7 +210,7 @@ console.log("\n=== Handstands (handstands/index.html) ===");
   assert(html.includes('id="cal-handstands"'), "has Cal.com booking embed container");
   assert(html.includes('data-cal-link="mmmarco"'), "embed points at cal.com/mmmarco");
   assert(html.includes('href="https://cal.com/mmmarco"'), "has plain cal.com fallback link");
-  assert(html.includes('<script src="/js/cal-embed.js"></script>'), "loads the Cal.com embed script");
+  assert(/<script src="\/js\/cal-embed\.js(\?v=\w+)?"><\/script>/.test(html), "loads the Cal.com embed script");
   assert(fileExists("js/cal-embed.js"), "js/cal-embed.js exists");
   assert(!html.includes('id="handstandForm"'), "no separate handstand request form");
   assert(/script-src[^;]*https:\/\/app\.cal\.com/.test(html), "CSP allows the Cal.com embed script");
@@ -227,7 +227,7 @@ console.log("\n=== Handstands (handstands/index.html) ===");
 
   // Asset files exist
   for (const asset of extractLocalPaths(html)) {
-    assert(fileExists(asset), `asset exists: ${asset}`);
+    assert(fileExists(asset.split("?")[0]), `asset exists: ${asset}`);
   }
 
   // Moved off the homepage: the landing page no longer carries the section

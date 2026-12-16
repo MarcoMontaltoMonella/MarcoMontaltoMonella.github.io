@@ -259,7 +259,7 @@ POST_TEMPLATE = """\
   <meta name="author" content="Marco Montalto Monella">
   <title>{title} — Marco Montalto Monella</title>
 
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261216">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -334,7 +334,7 @@ M514 154q0 13 -17 11q-16 0 -16 -11q0 -13 17 -11q16 0 16 11zM572 164q-2 11 -18 9q
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261216"></script>
 </body>
 </html>
 """
@@ -374,7 +374,7 @@ h64q66 0 113 -47t47 -113v-96h128q52 0 90 -38t38 -90z"/></svg> {p['date_formatted
   <meta name="author" content="Marco Montalto Monella">
   <title>Blog — Marco Montalto Monella</title>
 
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=20261216">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -440,7 +440,7 @@ M514 154q0 13 -17 11q-16 0 -16 -11q0 -13 17 -11q16 0 16 11zM572 164q-2 11 -18 9q
     </div>
   </footer>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=20261216"></script>
 </body>
 </html>
 """
