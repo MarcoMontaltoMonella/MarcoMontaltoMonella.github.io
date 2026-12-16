@@ -50,7 +50,7 @@
 
   window.Cal.ns.handstands('ui', {
     theme: 'light',
-    cssVarsPerTheme: { light: { 'cal-brand': '#0d9488' } },
+    cssVarsPerTheme: { light: { 'cal-brand': '#14649A' } },
     hideEventTypeDetails: false,
     layout: 'month_view'
   });

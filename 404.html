@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
   <!-- Google tag (gtag.js) — init externalised to /js/gtag-init.js so the CSP needs no 'unsafe-inline' -->
@@ -25,10 +25,8 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="nav__inner">
-      <a class="nav__brand" href="/">mmmarco</a>
-      <button class="nav__toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="nav__brand" href="/" aria-label="mmmarco home"><span class="m">MMM</span>ARCO</a>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <ul class="nav__links">
         <li><a href="/">Home</a></li>
         <li><a href="/#about">About</a></li>
@@ -51,7 +49,10 @@
 
   <!-- Footer -->
   <footer class="footer">
-    <ul class="footer__social">
+    <div class="footer__inner">
+      <p class="footer__mmm" aria-hidden="true">MMM</p>
+      <div class="footer__right">
+        <ul class="footer__social">
       <li><a href="https://www.linkedin.com/in/montaltomonellamarco/" title="LinkedIn"><svg class="icon icon--linkedin" viewBox="0 0 1792 1792" aria-hidden="true" focusable="false" style="width:1em;height:1em;fill:currentColor;vertical-align:-0.125em"><path transform="translate(0 1536) scale(1 -1)" d="M349 911v-991h-330v991h330zM370 1217q1 -73 -50.5 -122t-135.5 -49h-2q-82 0 -132 49t-50 122q0 74 51.5 122.5t134.5 48.5t133 -48.5t51 -122.5zM1536 488v-568h-329v530q0 105 -40.5 164.5t-126.5 59.5q-63 0 -105.5 -34.5t-63.5 -85.5q-11 -30 -11 -81v-553h-329
 q2 399 2 647t-1 296l-1 48h329v-144h-2q20 32 41 56t56.5 52t87 43.5t114.5 15.5q171 0 275 -113.5t104 -332.5z"/></svg></a></li>
       <li><a href="https://github.com/MarcoMontaltoMonella" title="GitHub"><svg class="icon icon--github" viewBox="0 0 1792 1792" aria-hidden="true" focusable="false" style="width:1em;height:1em;fill:currentColor;vertical-align:-0.125em"><path transform="translate(0 1536) scale(1 -1)" d="M768 1408q209 0 385.5 -103t279.5 -279.5t103 -385.5q0 -251 -146.5 -451.5t-378.5 -277.5q-27 -5 -40 7t-13 30q0 3 0.5 76.5t0.5 134.5q0 97 -52 142q57 6 102.5 18t94 39t81 66.5t53 105t20.5 150.5q0 119 -79 206q37 91 -8 204q-28 9 -81 -11t-92 -44l-38 -24
@@ -61,8 +62,10 @@ q-10 3 -13 -2q-3 -7 7 -12q9 -6 13 2zM322 271q7 5 -2 16q-10 9 -16 3q-7 -5 2 -16q1
 M514 154q0 13 -17 11q-16 0 -16 -11q0 -13 17 -11q16 0 16 11zM572 164q-2 11 -18 9q-16 -3 -14 -15t18 -8t14 14z"/></svg></a></li>
       <li><a href="mailto:contact@mmmarco.com" title="Email"><svg class="icon icon--envelope" viewBox="0 0 1792 1792" aria-hidden="true" focusable="false" style="width:1em;height:1em;fill:currentColor;vertical-align:-0.125em"><path transform="translate(0 1536) scale(1 -1)" d="M1792 826v-794q0 -66 -47 -113t-113 -47h-1472q-66 0 -113 47t-47 113v794q44 -49 101 -87q362 -246 497 -345q57 -42 92.5 -65.5t94.5 -48t110 -24.5h1h1q51 0 110 24.5t94.5 48t92.5 65.5q170 123 498 345q57 39 100 87zM1792 1120q0 -79 -49 -151t-122 -123
 q-376 -261 -468 -325q-10 -7 -42.5 -30.5t-54 -38t-52 -32.5t-57.5 -27t-50 -9h-1h-1q-23 0 -50 9t-57.5 27t-52 32.5t-54 38t-42.5 30.5q-91 64 -262 182.5t-205 142.5q-62 42 -117 115.5t-55 136.5q0 78 41.5 130t118.5 52h1472q65 0 112.5 -47t47.5 -113z"/></svg></a></li>
-    </ul>
-    <p class="footer__copy">Published under the Apache License 2.0.</p>
+        </ul>
+        <p class="footer__copy">Published under the Apache License 2.0.</p>
+      </div>
+    </div>
   </footer>
 
   <script src="/js/main.js"></script>
