@@ -68,7 +68,8 @@ console.log("\n=== Homepage (index.html) ===");
   assert(html.includes("<title>Marco Montalto Monella</title>"), "has title");
 
   // Modern design — no old frameworks
-  assert(html.includes("Inter"), "uses Inter font");
+  assert(html.includes("family=Archivo:wdth"), "loads Archivo (condensed width)");
+  assert(html.includes("Atkinson+Hyperlegible"), "loads Atkinson Hyperlegible");
   assert(!html.includes("Kaushan"), "no Kaushan Script font");
   assert(!html.includes("bootstrap"), "no Bootstrap references");
   assert(!html.includes("jquery"), "no jQuery references");
@@ -347,24 +348,38 @@ console.log("\n=== CSS (css/style.css) ===");
 {
   const css = readFile("css/style.css");
 
-  // Color palette
-  assert(css.includes("#0d9488"), "uses teal primary color (#0d9488)");
-  assert(css.includes("#1e293b"), "uses dark slate (#1e293b)");
-  assert(css.includes("#5eead4"), "uses mint accent (#5eead4)");
+  // Color palette: warm paper, ink, Riviera azure
+  assert(css.includes("#14649A"), "uses Riviera azure accent (#14649A)");
+  assert(css.includes("#16161A"), "uses ink (#16161A)");
+  assert(css.includes("#ECEAE4"), "uses paper background (#ECEAE4)");
 
-  // No old Facebook blue
+  // No old Facebook blue, no old teal
   assert(!css.includes("#3b5998"), "no Facebook blue (#3b5998)");
+  assert(!css.includes("#0d9488"), "no old teal (#0d9488)");
 
-  // Modern font
-  assert(css.includes("Inter"), "uses Inter font family");
+  // Fonts
+  assert(css.includes("'Archivo'") && css.includes("font-stretch: 75%"), "uses Archivo Condensed for display type");
+  assert(css.includes("Atkinson Hyperlegible"), "uses Atkinson Hyperlegible for body text");
   assert(!css.includes("Kaushan"), "no Kaushan Script");
 
   // Modern CSS features
-  assert(css.includes("--color-primary"), "uses CSS custom properties");
+  assert(css.includes("--color-accent"), "uses CSS custom properties");
   assert(css.includes("grid"), "uses CSS Grid");
-  assert(css.includes("gradient"), "uses CSS gradients");
-  assert(css.includes("box-shadow"), "uses box shadows");
-  assert(css.includes("translateY"), "uses transforms for hover effects");
+  assert(/\.nav\s*\{[^}]*position:\s*sticky/.test(css), "header is sticky and solid, so content never shows behind it");
+}
+
+// ===================================================================
+console.log("\n=== Shared chrome (MMMARCO wordmark, MMM footer) ===");
+// ===================================================================
+{
+  for (const p of ["index.html", "contact/index.html", "blog/index.html", "404.html", "pgpkey.html",
+                   "handstands/index.html", "post/how-claude-rebuilt-this-website/index.html"]) {
+    const page = readFile(p);
+    assert(page.includes('<span class="m">MMM</span>ARCO</a>'), `${p}: all-caps MMMARCO wordmark with blue MMM`);
+    assert(page.includes('<p class="footer__mmm" aria-hidden="true">MMM</p>'), `${p}: footer shows three blue M's`);
+    assert(!page.includes("flip it"), `${p}: no "flip it" footer line`);
+    assert(!page.includes("family=Inter"), `${p}: no longer loads Inter`);
+  }
 }
 
 // ===================================================================

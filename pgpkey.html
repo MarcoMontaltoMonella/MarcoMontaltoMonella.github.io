@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/font-awesome-v4.7.0/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
   <!-- Google tag (gtag.js) — init externalised to /js/gtag-init.js so the CSP needs no 'unsafe-inline' -->
@@ -26,10 +26,8 @@
   <!-- Navigation -->
   <nav class="nav">
     <div class="nav__inner">
-      <a class="nav__brand" href="/">mmmarco</a>
-      <button class="nav__toggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="nav__brand" href="/" aria-label="mmmarco home"><span class="m">MMM</span>ARCO</a>
+      <button class="nav__toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <ul class="nav__links">
         <li><a href="/">Home</a></li>
         <li><a href="/#about">About</a></li>
@@ -41,7 +39,7 @@
   </nav>
 
   <!-- Hero -->
-  <header class="hero hero--compact" style="background-image: url('/img/post-bg.jpg')">
+  <header class="hero hero--compact">
     <div class="hero__content">
       <h1 class="hero__title">PGP/GPG Key</h1>
       <p class="hero__subtitle">My public key for encrypted communication</p>
@@ -111,12 +109,17 @@ rJsLA+Ilqzlij0LxvbVBLG+h6zU=
 
   <!-- Footer -->
   <footer class="footer">
-    <ul class="footer__social">
+    <div class="footer__inner">
+      <p class="footer__mmm" aria-hidden="true">MMM</p>
+      <div class="footer__right">
+        <ul class="footer__social">
       <li><a href="mailto:contact@mmmarco.com" title="Email"><i class="fa fa-envelope"></i></a></li>
       <li><a href="https://www.linkedin.com/in/montaltomonellamarco/" title="LinkedIn"><i class="fa fa-linkedin"></i></a></li>
       <li><a href="https://github.com/MarcoMontaltoMonella" title="GitHub"><i class="fa fa-github"></i></a></li>
-    </ul>
-    <p class="footer__copy">Published under the Apache License 2.0.</p>
+        </ul>
+        <p class="footer__copy">Published under the Apache License 2.0.</p>
+      </div>
+    </div>
   </footer>
 
   <script src="/js/main.js"></script>
