@@ -2,29 +2,21 @@
 (function () {
   'use strict';
 
-  /* ── Navbar scroll effect ── */
-  var nav = document.querySelector('.nav');
-  if (nav) {
-    var onScroll = function () {
-      nav.classList.toggle('nav--scrolled', window.scrollY > 60);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   /* ── Mobile menu toggle ── */
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
   if (toggle && links) {
     toggle.addEventListener('click', function () {
-      toggle.classList.toggle('active');
-      links.classList.toggle('open');
+      var open = links.classList.toggle('open');
+      toggle.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     // Close menu when a link is clicked
     links.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         toggle.classList.remove('active');
         links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
