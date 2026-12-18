@@ -1,0 +1,28 @@
+# Files in the repo that the Cloudflare Worker must not serve.
+# Same syntax as .gitignore. Everything else in the repo root is public.
+
+# Git, tooling and config
+.git
+.gitignore
+.assetsignore
+.github
+.claude
+.wrangler
+.dev.vars*
+wrangler.jsonc
+wrangler.toml
+node_modules
+package.json
+package-lock.json
+__pycache__
+*.py[cod]
+.DS_Store
+
+# Build source and tests (their output in post/, blog/, sitemap.xml and
+# llms.txt is what gets served)
+build.py
+_posts
+tests
+
+# GitHub Pages only
+CNAME
